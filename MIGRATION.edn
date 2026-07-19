@@ -1,0 +1,35 @@
+{:migration/version 1
+ :artifact "chigiri-legal-aid-guest"
+ :source {:repository "etzhayyim/root"
+          :revision "5f39c6ff0c0a0d8d0c693817b9c58524d840ddc0"
+          :path "40-engine/legal-aid-wasm-guest"}
+ :destination {:repository "etzhayyim/com-etzhayyim-legal-aid-wasm-guest"
+               :path "."
+               :visibility :private}
+ :content {:mode :lossless-tree-extraction
+           :canonical-format :edn
+           :component-world "kotoba-node"
+           :wit-package "etzhayyim:chigiri-legal-aid"}
+ :language-policy {:go :prohibited :go-files 0}
+ :boundary
+ {:domain-owner "etzhayyim/com-etzhayyim-chigiri"
+  :guest-owner "etzhayyim/com-etzhayyim-legal-aid-wasm-guest"
+  :rule :independent-deployable
+  :chigiri-responsibilities [:legal-domain-policy :consumer-integration :deployment-pin]
+  :guest-responsibilities [:g14-routing-only :g15-zero-compensation :g16-counsel-and-jurisdiction :wit-component]
+  :merge-prohibited-without-semantic-review true}
+ :consumer-rewire
+ [{:repository "etzhayyim/com-etzhayyim-chigiri"
+   :surface :legal-aid-component-build-and-deploy
+   :requirement :consume-exact-flat-repository-revision}
+  {:repository "etzhayyim/root"
+   :surface "legal-aid runbooks and component paths"
+   :requirement :replace-40-engine-path-with-west-project-path}
+  {:repository "com-junkawasaki/root"
+   :surface "west.yml"
+   :requirement :add-private-project-with-exact-revision}]
+ :cutover {:source-removal-required true
+           :moved-marker-required true
+           :consumer-tests-required true
+           :performed-here false}
+ :verification [:cargo-test-release :cargo-component-build-release :no-go-files :tree-checksum]}
