@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-legal-aid-wasm-guest-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiLegalAidWasmGuest",
+  "ontologySha256": "0d982d4440aeea6f5760ca9ed55f89758c01e0ce5c2cf08ad1def1e63037e95c",
+  "ontologyMetadataSha256": "c7792693b4a0cab981c94e5499aab221ede40d1f91cafc8d1cc876ead8fde8b5",
+  "sdkTreeSha256": "189fc5ce1518f64e28079a8b48545ecbfb2ea215c94e238611fb7b89597d22f0",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "311f8469bae97975645442ffa722236cf9ecee19a232a5487f3c15478529cb9a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ec1154b8b52783632d39d02ab45722f27c8384806122bd7a9d557ddcabb6185a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e3eaecfaa162af791f999ebdbe1514669213895bf1bfc9ab8e86ab70ba7bf53f"
+    },
+    {
+      "path": "sdk/ontology/actions/assertLegalAidMatter.ts",
+      "sha256": "bca145a8da1791597f7bc22e1a3fda8b3c4c56cdd6d720fa7011c8ccf984282f"
+    },
+    {
+      "path": "sdk/ontology/actions/buildWasmGuestComponent.ts",
+      "sha256": "9e01c65e75501beb981e41c4fe52b8a620d379ad840bf2cdd60f351fd3a36868"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateIntakeRequest.ts",
+      "sha256": "9af8c79bf698caf4cd6f4a71415dff76a21f92d3d2be2857b72a51bf95008c1b"
+    },
+    {
+      "path": "sdk/ontology/actions/updateJurisdictionPolicy.ts",
+      "sha256": "496f46f27d761de3b45e5c40c65681ad26f16c85ebcea64d7aa59a1af02a462c"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyAttorneyJurisdiction.ts",
+      "sha256": "ff99fa2dab0b0104bffc7e7e0918c8e009368633f726ad893a2c57d4a86c7754"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "f07020fe708bde6c8311e15043918c504cfe9ede1cd6411f449dc0c5489793f6"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "03c0f400f499cbb837064ebda6909173bf577a55b90e116e6008c4557b39ea85"
+    },
+    {
+      "path": "sdk/ontology/objects/ConstitutionalGate.ts",
+      "sha256": "f9d68505cc3cbea6d0e29160e6ad8e3d02496c6388fb11444bca1ddaff4357ed"
+    },
+    {
+      "path": "sdk/ontology/objects/IntakeRequest.ts",
+      "sha256": "e136fc86d8e4c2a2234e51cd51a3ca744353df667689eab6c39e575c3ef4883f"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionPolicy.ts",
+      "sha256": "6e57dbebc4621785b60a309651d39e42713857d3d1f85648ddbd40d9722f2e9b"
+    },
+    {
+      "path": "sdk/ontology/objects/LegalAidMatter.ts",
+      "sha256": "ee8b495aaca7ede4ca86d791a48adcb8bef5ee48a255df9e95f82fc4f212e7f2"
+    },
+    {
+      "path": "sdk/ontology/objects/SupervisingAttorney.ts",
+      "sha256": "0050c84ce968f990566a3f4981bf1786e705e68c41fdc6eca84968642e2cd090"
+    },
+    {
+      "path": "sdk/ontology/objects/WasmGuestComponent.ts",
+      "sha256": "bc1e8b83079d1cc9216f0cb27b6cc0e5a75bc0b472d4973984af25ca7490f34c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
