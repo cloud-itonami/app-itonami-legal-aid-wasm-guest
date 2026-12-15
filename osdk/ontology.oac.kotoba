@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-legal-aid-wasm-guest
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.chigirilegalaidintake.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-legal-aid-wasm-guest")
+  (:iri-base "https://itonami.cloud/ns/chigiri-legal-aid-intake#")
+
+  (class :chigiri-legal-aid-intake/LegalAidMatter
+    (:extends [:kotoba/Resource])
+    (:implements [:chigiri-legal-aid-intake/DomainGovernedArtifact])
+    (:primary-key :chigiri-legal-aid-intake/matterId)
+    (:required [:chigiri-legal-aid-intake/matterId :chigiri-legal-aid-intake/matterType :chigiri-legal-aid-intake/jurisdictionCode :chigiri-legal-aid-intake/intakeTimestamp :chigiri-legal-aid-intake/zeroCompensationConfirmed :chigiri-legal-aid-intake/matterStatus])
+    (:invariant "evaluate_intake must return true only when all three gates pass; any single gate failure rejects the entire intake.")
+    (:meaning "Enforces that no advice is produced by the guest (G14), compensation is zero (G15), and a licensed in-jurisdiction attorney is present (G16)"))
+
+  (class :chigiri-legal-aid-intake/IntakeRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:chigiri-legal-aid-intake/DomainGovernedArtifact])
+    (:primary-key :chigiri-legal-aid-intake/requestId)
+    (:required [:chigiri-legal-aid-intake/requestId :chigiri-legal-aid-intake/guestIdentity :chigiri-legal-aid-intake/matterDescription :chigiri-legal-aid-intake/requestedJurisdiction :chigiri-legal-aid-intake/submittedAt :chigiri-legal-aid-intake/hasCompensationOffer :chigiri-legal-aid-intake/matterId])
+    (:invariant "No legalAidMatter quad may exist in the graph without a corresponding passing evaluation of G14, G15, and G16.")
+    (:meaning "Guarantees that a legalAidMatter quad is asserted into the kotoba EAVT graph only after all constitutional gates are satisfied."))
+
+  (class :chigiri-legal-aid-intake/SupervisingAttorney
+    (:extends [:kotoba/Resource])
+    (:implements [:chigiri-legal-aid-intake/DomainGovernedArtifact])
+    (:primary-key :chigiri-legal-aid-intake/attorneyId)
+    (:required [:chigiri-legal-aid-intake/attorneyId :chigiri-legal-aid-intake/licenseNumber :chigiri-legal-aid-intake/licenseJurisdiction :chigiri-legal-aid-intake/isVerified :chigiri-legal-aid-intake/enrolledAt :chigiri-legal-aid-intake/matterId])
+    (:invariant "A matter's jurisdictionCode must map to a JurisdictionPolicy with policyStatus == 'enabled'; verify-required and disabled statuses must caus")
+    (:meaning "Ensures that only jurisdictions with policyStatus of 'enabled' are accepted for intake; verify-required jurisdictions are rejected."))
+
+  (class :chigiri-legal-aid-intake/JurisdictionPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:chigiri-legal-aid-intake/DomainGovernedArtifact])
+    (:primary-key :chigiri-legal-aid-intake/policyId)
+    (:required [:chigiri-legal-aid-intake/policyId :chigiri-legal-aid-intake/jurisdictionCode :chigiri-legal-aid-intake/policyStatus :chigiri-legal-aid-intake/requiresVerification :chigiri-legal-aid-intake/lastUpdated :chigiri-legal-aid-intake/matterId])
+    (:invariant "The guest component must target the kotoba-node WIT world and compile to wasm32-wasip2; external deployment targets are prohibited.")
+    (:meaning "Defines the execution boundary: the guest runs inside the kotoba node (wasm32-wasip2, WasmExecutor), not as an external worker."))
+
+  (class :chigiri-legal-aid-intake/ConstitutionalGate
+    (:extends [:kotoba/Resource])
+    (:implements [:chigiri-legal-aid-intake/DomainGovernedArtifact])
+    (:primary-key :chigiri-legal-aid-intake/gateId)
+    (:required [:chigiri-legal-aid-intake/gateId :chigiri-legal-aid-intake/gateDescription :chigiri-legal-aid-intake/isEnforced :chigiri-legal-aid-intake/adrReference :chigiri-legal-aid-intake/enforcementSince :chigiri-legal-aid-intake/requestId :chigiri-legal-aid-intake/componentId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A constitutional gate (G14, G15, G16) enforced in WASM during intake evaluation."))
+
+  (class :chigiri-legal-aid-intake/WasmGuestComponent
+    (:extends [:kotoba/Resource])
+    (:implements [:chigiri-legal-aid-intake/DomainGovernedArtifact])
+    (:primary-key :chigiri-legal-aid-intake/componentId)
+    (:required [:chigiri-legal-aid-intake/componentId :chigiri-legal-aid-intake/componentName :chigiri-legal-aid-intake/targetWorld :chigiri-legal-aid-intake/buildTarget :chigiri-legal-aid-intake/artifactSizeBytes :chigiri-legal-aid-intake/lastBuiltAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The kotoba WASM Component guest artifact that runs inside the kotoba node under WasmExecutor."))
+
+  (relation :chigiri-legal-aid-intake/matterHasIntakeRequest
+    (:from :chigiri-legal-aid-intake/LegalAidMatter)
+    (:to :chigiri-legal-aid-intake/IntakeRequest)
+    (:foreign-key :chigiri-legal-aid-intake/matterId))
+
+  (relation :chigiri-legal-aid-intake/matterSupervisedByAttorney
+    (:from :chigiri-legal-aid-intake/LegalAidMatter)
+    (:to :chigiri-legal-aid-intake/SupervisingAttorney)
+    (:foreign-key :chigiri-legal-aid-intake/matterId))
+
+  (relation :chigiri-legal-aid-intake/matterGovernedByJurisdictionPolicy
+    (:from :chigiri-legal-aid-intake/LegalAidMatter)
+    (:to :chigiri-legal-aid-intake/JurisdictionPolicy)
+    (:foreign-key :chigiri-legal-aid-intake/matterId))
+
+  (relation :chigiri-legal-aid-intake/intakeRequestEvaluatedByGate
+    (:from :chigiri-legal-aid-intake/IntakeRequest)
+    (:to :chigiri-legal-aid-intake/ConstitutionalGate)
+    (:foreign-key :chigiri-legal-aid-intake/requestId))
+
+  (relation :chigiri-legal-aid-intake/guestComponentEnforcesGate
+    (:from :chigiri-legal-aid-intake/WasmGuestComponent)
+    (:to :chigiri-legal-aid-intake/ConstitutionalGate)
+    (:foreign-key :chigiri-legal-aid-intake/componentId))
+
+  (action :chigiri-legal-aid-intake/assert-legal-aid-matter
+    (:target :chigiri-legal-aid-intake/LegalAidMatter)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assert a legalAidMatter quad into the kotoba EAVT graph via the KQE host ABI upon a valid intake."))
+
+  (action :chigiri-legal-aid-intake/evaluate-intake-request
+    (:target :chigiri-legal-aid-intake/IntakeRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the evaluate_intake function to check constitutional gates G14, G15, and G16 against the request."))
+
+  (action :chigiri-legal-aid-intake/verify-attorney-jurisdiction
+    (:target :chigiri-legal-aid-intake/SupervisingAttorney)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirm that the supervising attorney's license jurisdiction matches the matter's jurisdiction and is enabled."))
+
+  (action :chigiri-legal-aid-intake/update-jurisdiction-policy
+    (:target :chigiri-legal-aid-intake/JurisdictionPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Change the policy status of a jurisdiction between enabled, verify-required, or disabled."))
+
+  (action :chigiri-legal-aid-intake/build-wasm-guest-component
+    (:target :chigiri-legal-aid-intake/WasmGuestComponent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a cargo-component build for the guest targeting wasm32-wasip2 with the kotoba-node world."))
+
+)
