@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyAttorneyJurisdiction {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attorneyId: {
-      displayName: 'AttorneyId';
+    activeMatterCount: {
+      displayName: 'ActiveMatterCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    attorneyName: {
+      displayName: 'AttorneyName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,11 +41,11 @@ export namespace verifyAttorneyJurisdiction {
       nullable: false;
       type: 'boolean';
     };
-    enrolledAt: {
-      displayName: 'EnrolledAt';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -50,8 +62,14 @@ export namespace verifyAttorneyJurisdiction {
     isVerified: {
       displayName: 'IsVerified';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
+    };
+    lastVerifiedAt: {
+      displayName: 'LastVerifiedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     licenseJurisdiction: {
       displayName: 'LicenseJurisdiction';
@@ -65,8 +83,14 @@ export namespace verifyAttorneyJurisdiction {
       nullable: false;
       type: 'string';
     };
-    matterId: {
-      displayName: 'MatterId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,28 +110,36 @@ export namespace verifyAttorneyJurisdiction {
   };
 
   /**
-   * Confirm that the supervising attorney's license jurisdiction matches the matter's jurisdiction and is enabled.
+   * Verify that the attorney's license jurisdiction matches the matter jurisdiction and that the jurisdiction is enabled.
    */
   export interface Params {
-    readonly attorneyId: ActionParam.PrimitiveType<'string'>;
+    readonly activeMatterCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly attorneyName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly enrolledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastVerifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly licenseJurisdiction: ActionParam.PrimitiveType<'string'>;
 
     readonly licenseNumber: ActionParam.PrimitiveType<'string'>;
 
-    readonly matterId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace verifyAttorneyJurisdiction {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Confirm that the supervising attorney's license jurisdiction matches the matter's jurisdiction and is enabled.
+     * Verify that the attorney's license jurisdiction matches the matter jurisdiction and that the jurisdiction is enabled.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyAttorneyJurisdiction.Params,
@@ -132,29 +164,33 @@ export namespace verifyAttorneyJurisdiction {
 }
 
 /**
- * Confirm that the supervising attorney's license jurisdiction matches the matter's jurisdiction and is enabled.
+ * Verify that the attorney's license jurisdiction matches the matter jurisdiction and that the jurisdiction is enabled.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} attorneyId
+ * @param {ActionParam.PrimitiveType<"integer">} [activeMatterCount]
+ * @param {ActionParam.PrimitiveType<"string">} attorneyName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [enrolledAt]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isVerified
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastVerifiedAt]
  * @param {ActionParam.PrimitiveType<"string">} licenseJurisdiction
  * @param {ActionParam.PrimitiveType<"string">} licenseNumber
- * @param {ActionParam.PrimitiveType<"string">} [matterId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifyAttorneyJurisdiction extends ActionDefinition<verifyAttorneyJurisdiction.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyAttorneyJurisdiction';
-    description: "Confirm that the supervising attorney's license jurisdiction matches the matter's jurisdiction and is enabled.";
+    description: "Verify that the attorney's license jurisdiction matches the matter jurisdiction and that the jurisdiction is enabled.";
     displayName: 'Verify Attorney Jurisdiction';
     modifiedEntities: {
       SupervisingAttorney: {

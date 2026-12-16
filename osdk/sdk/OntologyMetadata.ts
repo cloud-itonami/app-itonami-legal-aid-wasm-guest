@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/chigiri-legal-aid-intake-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/chigiri-legal-aid-guest-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-legal-aid-wasm-guest-v1';
 /**

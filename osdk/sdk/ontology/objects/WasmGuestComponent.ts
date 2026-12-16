@@ -17,16 +17,20 @@ import type {
 
 export namespace WasmGuestComponent {
   export type PropertyKeys =
-    | 'artifactSizeBytes'
-    | 'buildTarget'
-    | 'componentId'
+    | 'binarySizeBytes'
+    | 'buildProfile'
+    | 'canonicalTargetId'
     | 'componentName'
     | 'createdAt'
+    | 'deployedAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastBuiltAt'
-    | 'targetWorld'
+    | 'isDeployed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetTriple'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,21 +42,21 @@ export namespace WasmGuestComponent {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactSizeBytes'
+     *   display name: 'BinarySizeBytes'
      */
-    readonly artifactSizeBytes: $PropType['integer'] | undefined;
+    readonly binarySizeBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BuildTarget'
+     *   display name: 'BuildProfile'
      */
-    readonly buildTarget: $PropType['string'] | undefined;
+    readonly buildProfile: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComponentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly componentId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +72,21 @@ export namespace WasmGuestComponent {
     /**
      *   property status: active
      *
+     *   display name: 'DeployedAt'
+     */
+    readonly deployedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,15 +102,27 @@ export namespace WasmGuestComponent {
     /**
      *   property status: active
      *
-     *   display name: 'LastBuiltAt'
+     *   display name: 'IsDeployed'
      */
-    readonly lastBuiltAt: $PropType['timestamp'] | undefined;
+    readonly isDeployed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetWorld'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly targetWorld: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetTriple'
+     */
+    readonly targetTriple: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +156,16 @@ export interface WasmGuestComponent extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WasmGuestComponent';
-  primaryKeyApiName: 'componentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WasmGuestComponent.ObjectSet;
     props: WasmGuestComponent.Props;
     linksType: WasmGuestComponent.Links;
     strictProps: WasmGuestComponent.StrictProps;
-    requiredProps: 'componentId';
+    requiredProps: 'entityId';
     apiName: 'WasmGuestComponent';
-    description: 'The kotoba WASM Component guest artifact that runs inside the kotoba node under WasmExecutor.';
+    description: 'A kotoba WASM Component (wasm32-wasip2) that runs inside the kotoba node, enforcing constitutional gates and asserting legal aid matters via the KQE host ABI.';
     displayName: 'WASM Guest Component';
     icon: {
       type: 'blueprint';
@@ -146,36 +174,36 @@ export interface WasmGuestComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       enforcedGates: $ObjectMetadata.Link<ConstitutionalGate, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'componentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactSizeBytes'
+       *   display name: 'BinarySizeBytes'
        */
-      artifactSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      binarySizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BuildTarget'
+       *   display name: 'BuildProfile'
        */
-      buildTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      buildProfile: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComponentId'
+       *   display name: 'CanonicalTargetId'
        */
-      componentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +219,21 @@ export interface WasmGuestComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DeployedAt'
+       */
+      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +249,27 @@ export interface WasmGuestComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastBuiltAt'
+       *   display name: 'IsDeployed'
        */
-      lastBuiltAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetWorld'
+       *   display name: 'OntologyVerificationState'
        */
-      targetWorld: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetTriple'
+       */
+      targetTriple: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +285,7 @@ export interface WasmGuestComponent extends $ObjectTypeDefinition {
     };
     rid: 'ri.WasmGuestComponent';
     status: 'ACTIVE';
-    titleProperty: 'componentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +295,7 @@ export const WasmGuestComponent = {
   type: 'object',
   apiName: 'WasmGuestComponent',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'componentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WasmGuestComponent',

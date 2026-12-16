@@ -2,7 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { LegalAidMatter } from './LegalAidMatter.js';
-import type { ConstitutionalGate } from './ConstitutionalGate.js';
+import type { JurisdictionPolicy } from './JurisdictionPolicy.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +20,36 @@ import type {
 
 export namespace IntakeRequest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'guestIdentity'
-    | 'hasCompensationOffer'
+    | 'jurisdictionCode'
     | 'matterDescription'
-    | 'matterId'
-    | 'requestedJurisdiction'
-    | 'requestId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requesterName'
     | 'submittedAt'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'zeroCompensation';
 
   export interface Links {
-    readonly evaluatingGates: ConstitutionalGate.ObjectSet;
-    readonly matter: $SingleLinkAccessor<LegalAidMatter>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly evaluatedMatters: LegalAidMatter.ObjectSet;
+    readonly governingPolicy: $SingleLinkAccessor<JurisdictionPolicy>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,6 +65,12 @@ export namespace IntakeRequest {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -65,15 +83,9 @@ export namespace IntakeRequest {
     /**
      *   property status: active
      *
-     *   display name: 'GuestIdentity'
+     *   display name: 'JurisdictionCode'
      */
-    readonly guestIdentity: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'HasCompensationOffer'
-     */
-    readonly hasCompensationOffer: $PropType['boolean'] | undefined;
+    readonly jurisdictionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,21 +95,21 @@ export namespace IntakeRequest {
     /**
      *   property status: active
      *
-     *   display name: 'MatterId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly matterId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedJurisdiction'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestedJurisdiction: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'RequesterName'
      */
-    readonly requestId: $PropType['string'];
+    readonly requesterName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,6 +128,12 @@ export namespace IntakeRequest {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ZeroCompensation'
+     */
+    readonly zeroCompensation: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,16 +155,16 @@ export interface IntakeRequest extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'IntakeRequest';
-  primaryKeyApiName: 'requestId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: IntakeRequest.ObjectSet;
     props: IntakeRequest.Props;
     linksType: IntakeRequest.Links;
     strictProps: IntakeRequest.StrictProps;
-    requiredProps: 'requestId';
+    requiredProps: 'entityId';
     apiName: 'IntakeRequest';
-    description: "An incoming guest request evaluated by the WASM component's evaluate_intake function.";
+    description: 'A free legal-aid intake submission evaluated by the WASM guest component against constitutional gates G14/G15/G16.';
     displayName: 'Intake Request';
     icon: {
       type: 'blueprint';
@@ -155,19 +173,27 @@ export interface IntakeRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evaluatingGates: $ObjectMetadata.Link<ConstitutionalGate, true>;
-      matter: $ObjectMetadata.Link<LegalAidMatter, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      evaluatedMatters: $ObjectMetadata.Link<LegalAidMatter, true>;
+      governingPolicy: $ObjectMetadata.Link<JurisdictionPolicy, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'requestId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,6 +209,12 @@ export interface IntakeRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -195,15 +227,9 @@ export interface IntakeRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GuestIdentity'
+       *   display name: 'JurisdictionCode'
        */
-      guestIdentity: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'HasCompensationOffer'
-       */
-      hasCompensationOffer: $PropertyDef<'boolean', 'nullable', 'single'>;
+      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,21 +239,21 @@ export interface IntakeRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MatterId'
+       *   display name: 'OntologyVerificationState'
        */
-      matterId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedJurisdiction'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestedJurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'RequesterName'
        */
-      requestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      requesterName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,10 +272,16 @@ export interface IntakeRequest extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ZeroCompensation'
+       */
+      zeroCompensation: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.IntakeRequest';
     status: 'ACTIVE';
-    titleProperty: 'requestId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +291,7 @@ export const IntakeRequest = {
   type: 'object',
   apiName: 'IntakeRequest',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'requestId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.IntakeRequest',

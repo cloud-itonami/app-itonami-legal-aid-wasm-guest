@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { LegalAidMatter } from './LegalAidMatter.js';
+import type { JurisdictionPolicy } from './JurisdictionPolicy.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +18,47 @@ import type {
 
 export namespace SupervisingAttorney {
   export type PropertyKeys =
-    | 'attorneyId'
+    | 'activeMatterCount'
+    | 'attorneyName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enrolledAt'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isVerified'
+    | 'lastVerifiedAt'
     | 'licenseJurisdiction'
     | 'licenseNumber'
-    | 'matterId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly matter: $SingleLinkAccessor<LegalAidMatter>;
+    readonly licensedJurisdictions: JurisdictionPolicy.ObjectSet;
+    readonly supervisedMatters: $SingleLinkAccessor<LegalAidMatter>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttorneyId'
+     *   display name: 'ActiveMatterCount'
      */
-    readonly attorneyId: $PropType['string'];
+    readonly activeMatterCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AttorneyName'
+     */
+    readonly attorneyName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +74,9 @@ export namespace SupervisingAttorney {
     /**
      *   property status: active
      *
-     *   display name: 'EnrolledAt'
+     *   display name: 'EntityId'
      */
-    readonly enrolledAt: $PropType['timestamp'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,6 +98,12 @@ export namespace SupervisingAttorney {
     /**
      *   property status: active
      *
+     *   display name: 'LastVerifiedAt'
+     */
+    readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LicenseJurisdiction'
      */
     readonly licenseJurisdiction: $PropType['string'] | undefined;
@@ -92,9 +116,15 @@ export namespace SupervisingAttorney {
     /**
      *   property status: active
      *
-     *   display name: 'MatterId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly matterId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +158,16 @@ export interface SupervisingAttorney extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SupervisingAttorney';
-  primaryKeyApiName: 'attorneyId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SupervisingAttorney.ObjectSet;
     props: SupervisingAttorney.Props;
     linksType: SupervisingAttorney.Links;
     strictProps: SupervisingAttorney.StrictProps;
-    requiredProps: 'attorneyId';
+    requiredProps: 'entityId';
     apiName: 'SupervisingAttorney';
-    description: 'An in-jurisdiction attorney required by gate G16 to supervise the legal-aid matter.';
+    description: 'A licensed attorney who supervises legal aid matters within a jurisdiction, required by gate G16.';
     displayName: 'Supervising Attorney';
     icon: {
       type: 'blueprint';
@@ -146,24 +176,37 @@ export interface SupervisingAttorney extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matter: $ObjectMetadata.Link<LegalAidMatter, false>;
+      licensedJurisdictions: $ObjectMetadata.Link<JurisdictionPolicy, true>;
+      supervisedMatters: $ObjectMetadata.Link<LegalAidMatter, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'attorneyId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AttorneyId'
+       *   display name: 'ActiveMatterCount'
        */
-      attorneyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      activeMatterCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AttorneyName'
+       */
+      attorneyName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +222,9 @@ export interface SupervisingAttorney extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnrolledAt'
+       *   display name: 'EntityId'
        */
-      enrolledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,6 +246,12 @@ export interface SupervisingAttorney extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'LastVerifiedAt'
+       */
+      lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LicenseJurisdiction'
        */
       licenseJurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
@@ -215,9 +264,15 @@ export interface SupervisingAttorney extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MatterId'
+       *   display name: 'OntologyVerificationState'
        */
-      matterId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +288,7 @@ export interface SupervisingAttorney extends $ObjectTypeDefinition {
     };
     rid: 'ri.SupervisingAttorney';
     status: 'ACTIVE';
-    titleProperty: 'attorneyId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +298,7 @@ export const SupervisingAttorney = {
   type: 'object',
   apiName: 'SupervisingAttorney',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'attorneyId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SupervisingAttorney',

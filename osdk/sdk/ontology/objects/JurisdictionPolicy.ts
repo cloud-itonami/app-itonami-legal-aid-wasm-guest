@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LegalAidMatter } from './LegalAidMatter.js';
+import type { SupervisingAttorney } from './SupervisingAttorney.js';
+import type { IntakeRequest } from './IntakeRequest.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,35 @@ import type {
 
 export namespace JurisdictionPolicy {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isEnabled'
     | 'jurisdictionCode'
     | 'lastUpdated'
-    | 'matterId'
-    | 'policyId'
-    | 'policyStatus'
-    | 'requiresVerification'
+    | 'maxMatterCapacity'
+    | 'ontologyVerificationState'
+    | 'policyVersion'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verificationRequired';
 
   export interface Links {
-    readonly matter: $SingleLinkAccessor<LegalAidMatter>;
+    readonly governedRequests: IntakeRequest.ObjectSet;
+    readonly licensedAttorneys: $SingleLinkAccessor<SupervisingAttorney>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +62,12 @@ export namespace JurisdictionPolicy {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -59,6 +77,12 @@ export namespace JurisdictionPolicy {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsEnabled'
+     */
+    readonly isEnabled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +98,27 @@ export namespace JurisdictionPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'MatterId'
+     *   display name: 'MaxMatterCapacity'
      */
-    readonly matterId: $PropType['string'] | undefined;
+    readonly maxMatterCapacity: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyStatus'
+     *   display name: 'PolicyVersion'
      */
-    readonly policyStatus: $PropType['string'] | undefined;
+    readonly policyVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresVerification'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresVerification: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +131,12 @@ export namespace JurisdictionPolicy {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationRequired'
+     */
+    readonly verificationRequired: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,16 +158,16 @@ export interface JurisdictionPolicy extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'JurisdictionPolicy';
-  primaryKeyApiName: 'policyId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: JurisdictionPolicy.ObjectSet;
     props: JurisdictionPolicy.Props;
     linksType: JurisdictionPolicy.Links;
     strictProps: JurisdictionPolicy.StrictProps;
-    requiredProps: 'policyId';
+    requiredProps: 'entityId';
     apiName: 'JurisdictionPolicy';
-    description: 'Policy record governing whether a jurisdiction is enabled or verify-required for legal-aid intake.';
+    description: 'Policy record governing whether a jurisdiction is enabled for legal aid intake, including verification requirements.';
     displayName: 'Jurisdiction Policy';
     icon: {
       type: 'blueprint';
@@ -146,18 +176,25 @@ export interface JurisdictionPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matter: $ObjectMetadata.Link<LegalAidMatter, false>;
+      governedRequests: $ObjectMetadata.Link<IntakeRequest, true>;
+      licensedAttorneys: $ObjectMetadata.Link<SupervisingAttorney, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'policyId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,6 +210,12 @@ export interface JurisdictionPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -182,6 +225,12 @@ export interface JurisdictionPolicy extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsEnabled'
+       */
+      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +246,27 @@ export interface JurisdictionPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MatterId'
+       *   display name: 'MaxMatterCapacity'
        */
-      matterId: $PropertyDef<'string', 'nullable', 'single'>;
+      maxMatterCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'OntologyVerificationState'
        */
-      policyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyStatus'
+       *   display name: 'PolicyVersion'
        */
-      policyStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      policyVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresVerification'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresVerification: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,10 +279,16 @@ export interface JurisdictionPolicy extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationRequired'
+       */
+      verificationRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.JurisdictionPolicy';
     status: 'ACTIVE';
-    titleProperty: 'policyId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +298,7 @@ export const JurisdictionPolicy = {
   type: 'object',
   apiName: 'JurisdictionPolicy',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'policyId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.JurisdictionPolicy',

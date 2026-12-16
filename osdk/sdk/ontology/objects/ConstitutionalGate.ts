@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IntakeRequest } from './IntakeRequest.js';
 import type { WasmGuestComponent } from './WasmGuestComponent.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,22 +18,24 @@ import type {
 export namespace ConstitutionalGate {
   export type PropertyKeys =
     | 'adrReference'
-    | 'componentId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enforcementSince'
+    | 'enforcementOrder'
+    | 'entityId'
     | 'executionMode'
+    | 'gateCode'
     | 'gateDescription'
-    | 'gateId'
     | 'governanceStatus'
     | 'isEnforced'
-    | 'requestId'
+    | 'lastEvaluatedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly guestComponent: $SingleLinkAccessor<WasmGuestComponent>;
-    readonly intakeRequest: $SingleLinkAccessor<IntakeRequest>;
+    readonly enforcingComponents: $SingleLinkAccessor<WasmGuestComponent>;
   }
 
   export interface Props {
@@ -47,9 +48,9 @@ export namespace ConstitutionalGate {
     /**
      *   property status: active
      *
-     *   display name: 'ComponentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly componentId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,9 +66,15 @@ export namespace ConstitutionalGate {
     /**
      *   property status: active
      *
-     *   display name: 'EnforcementSince'
+     *   display name: 'EnforcementOrder'
      */
-    readonly enforcementSince: $PropType['timestamp'] | undefined;
+    readonly enforcementOrder: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,15 +84,15 @@ export namespace ConstitutionalGate {
     /**
      *   property status: active
      *
-     *   display name: 'GateDescription'
+     *   display name: 'GateCode'
      */
-    readonly gateDescription: $PropType['string'] | undefined;
+    readonly gateCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GateId'
+     *   display name: 'GateDescription'
      */
-    readonly gateId: $PropType['string'];
+    readonly gateDescription: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,9 +108,21 @@ export namespace ConstitutionalGate {
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'LastEvaluatedAt'
      */
-    readonly requestId: $PropType['string'] | undefined;
+    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +156,16 @@ export interface ConstitutionalGate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ConstitutionalGate';
-  primaryKeyApiName: 'gateId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ConstitutionalGate.ObjectSet;
     props: ConstitutionalGate.Props;
     linksType: ConstitutionalGate.Links;
     strictProps: ConstitutionalGate.StrictProps;
-    requiredProps: 'gateId';
+    requiredProps: 'entityId';
     apiName: 'ConstitutionalGate';
-    description: 'A constitutional gate (G14, G15, G16) enforced in WASM during intake evaluation.';
+    description: 'A named constitutional gate (G14, G15, G16) enforced in WASM during intake evaluation.';
     displayName: 'Constitutional Gate';
     icon: {
       type: 'blueprint';
@@ -155,17 +174,16 @@ export interface ConstitutionalGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      guestComponent: $ObjectMetadata.Link<WasmGuestComponent, false>;
-      intakeRequest: $ObjectMetadata.Link<IntakeRequest, false>;
+      enforcingComponents: $ObjectMetadata.Link<WasmGuestComponent, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -177,9 +195,9 @@ export interface ConstitutionalGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComponentId'
+       *   display name: 'CanonicalTargetId'
        */
-      componentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,9 +213,15 @@ export interface ConstitutionalGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnforcementSince'
+       *   display name: 'EnforcementOrder'
        */
-      enforcementSince: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      enforcementOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,15 +231,15 @@ export interface ConstitutionalGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateDescription'
+       *   display name: 'GateCode'
        */
-      gateDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      gateCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateId'
+       *   display name: 'GateDescription'
        */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      gateDescription: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,9 +255,21 @@ export interface ConstitutionalGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'LastEvaluatedAt'
        */
-      requestId: $PropertyDef<'string', 'nullable', 'single'>;
+      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +285,7 @@ export interface ConstitutionalGate extends $ObjectTypeDefinition {
     };
     rid: 'ri.ConstitutionalGate';
     status: 'ACTIVE';
-    titleProperty: 'gateId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +295,7 @@ export const ConstitutionalGate = {
   type: 'object',
   apiName: 'ConstitutionalGate',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ConstitutionalGate',

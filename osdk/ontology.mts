@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,123 +34,146 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-legal-aid-wasm-guest under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objLegalAidMatter = defineObject({
-  apiName: "LegalAidMatter",
-  displayName: "Legal Aid Matter",
-  pluralDisplayName: "Legal Aid Matters",
-  description: "A legal-aid matter asserted as a quad into the kotoba EAVT graph upon a valid intake.",
-  primaryKeyPropertyApiName: "matterId",
-  titlePropertyApiName: "matterId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    matterId: str(),
-    matterType: str(),
-    jurisdictionCode: str(),
-    intakeTimestamp: ts(),
-    zeroCompensationConfirmed: bool(),
-    matterStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objIntakeRequest = defineObject({
   apiName: "IntakeRequest",
   displayName: "Intake Request",
   pluralDisplayName: "Intake Requests",
-  description: "An incoming guest request evaluated by the WASM component's evaluate_intake function.",
-  primaryKeyPropertyApiName: "requestId",
-  titlePropertyApiName: "requestId",
+  description: "A free legal-aid intake submission evaluated by the WASM guest component against constitutional gates G14/G15/G16.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    requestId: str(),
-    guestIdentity: str(),
+    entityId: str(),
+    requesterName: str(),
     matterDescription: str(),
-    requestedJurisdiction: str(),
+    jurisdictionCode: str(),
+    zeroCompensation: bool(),
     submittedAt: ts(),
-    hasCompensationOffer: bool(),
-    matterId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSupervisingAttorney = defineObject({
-  apiName: "SupervisingAttorney",
-  displayName: "Supervising Attorney",
-  pluralDisplayName: "Supervising Attorneys",
-  description: "An in-jurisdiction attorney required by gate G16 to supervise the legal-aid matter.",
-  primaryKeyPropertyApiName: "attorneyId",
-  titlePropertyApiName: "attorneyId",
+export const objLegalAidMatter = defineObject({
+  apiName: "LegalAidMatter",
+  displayName: "Legal Aid Matter",
+  pluralDisplayName: "Legal Aid Matters",
+  description: "An asserted legal aid matter quad in the kotoba EAVT graph, created only after all constitutional gates pass.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    attorneyId: str(),
-    licenseNumber: str(),
-    licenseJurisdiction: str(),
-    isVerified: bool(),
-    enrolledAt: ts(),
-    matterId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    matterTitle: str(),
+    matterType: str(),
+    assignedAttorneyId: str(),
+    status: str(),
+    assertedAt: ts(),
+    priorityScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,46 +183,53 @@ export const objJurisdictionPolicy = defineObject({
   apiName: "JurisdictionPolicy",
   displayName: "Jurisdiction Policy",
   pluralDisplayName: "Jurisdiction Policys",
-  description: "Policy record governing whether a jurisdiction is enabled or verify-required for legal-aid intake.",
-  primaryKeyPropertyApiName: "policyId",
-  titlePropertyApiName: "policyId",
+  description: "Policy record governing whether a jurisdiction is enabled for legal aid intake, including verification requirements.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    policyId: str(),
+    entityId: str(),
     jurisdictionCode: str(),
-    policyStatus: str(),
-    requiresVerification: bool(),
+    isEnabled: bool(),
+    verificationRequired: bool(),
+    policyVersion: str(),
     lastUpdated: ts(),
-    matterId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    maxMatterCapacity: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objConstitutionalGate = defineObject({
-  apiName: "ConstitutionalGate",
-  displayName: "Constitutional Gate",
-  pluralDisplayName: "Constitutional Gates",
-  description: "A constitutional gate (G14, G15, G16) enforced in WASM during intake evaluation.",
-  primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "gateId",
+export const objSupervisingAttorney = defineObject({
+  apiName: "SupervisingAttorney",
+  displayName: "Supervising Attorney",
+  pluralDisplayName: "Supervising Attorneys",
+  description: "A licensed attorney who supervises legal aid matters within a jurisdiction, required by gate G16.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    gateId: str(),
-    gateDescription: str(),
-    isEnforced: bool(),
-    adrReference: str(),
-    enforcementSince: ts(),
-    requestId: str(),
-    componentId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    attorneyName: str(),
+    licenseNumber: str(),
+    licenseJurisdiction: str(),
+    isVerified: bool(),
+    activeMatterCount: int(),
+    lastVerifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,116 +239,125 @@ export const objWasmGuestComponent = defineObject({
   apiName: "WasmGuestComponent",
   displayName: "WASM Guest Component",
   pluralDisplayName: "WASM Guest Components",
-  description: "The kotoba WASM Component guest artifact that runs inside the kotoba node under WasmExecutor.",
-  primaryKeyPropertyApiName: "componentId",
-  titlePropertyApiName: "componentId",
+  description: "A kotoba WASM Component (wasm32-wasip2) that runs inside the kotoba node, enforcing constitutional gates and asserting legal aid matters via the KQE host ABI.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    componentId: str(),
+    entityId: str(),
     componentName: str(),
-    targetWorld: str(),
-    buildTarget: str(),
-    artifactSizeBytes: int(),
-    lastBuiltAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    targetTriple: str(),
+    buildProfile: str(),
+    binarySizeBytes: int(),
+    isDeployed: bool(),
+    deployedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkMatterHasIntakeRequest = defineLink({
-  apiName: "matterHasIntakeRequest",
+export const objConstitutionalGate = defineObject({
+  apiName: "ConstitutionalGate",
+  displayName: "Constitutional Gate",
+  pluralDisplayName: "Constitutional Gates",
+  description: "A named constitutional gate (G14, G15, G16) enforced in WASM during intake evaluation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    gateCode: str(),
+    gateDescription: str(),
+    isEnforced: bool(),
+    adrReference: str(),
+    enforcementOrder: int(),
+    lastEvaluatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkIntakeRequestEvaluatesMatter = defineLink({
+  apiName: "intakeRequestEvaluatesMatter",
   one: {
-    object: objLegalAidMatter,
+    object: objIntakeRequest,
     metadata: {
-      apiName: "intakeRequests",
-      displayName: "intakeRequests",
-      pluralDisplayName: "intakeRequests",
+      apiName: "evaluatedMatters",
+      displayName: "evaluatedMatters",
+      pluralDisplayName: "evaluatedMatters",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objIntakeRequest,
+    object: objLegalAidMatter,
     metadata: {
-      apiName: "matter",
-      displayName: "matter",
-      pluralDisplayName: "matter",
+      apiName: "sourceRequests",
+      displayName: "sourceRequests",
+      pluralDisplayName: "sourceRequests",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "matterId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkMatterSupervisedByAttorney = defineLink({
-  apiName: "matterSupervisedByAttorney",
+export const linkMatterAssignedToAttorney = defineLink({
+  apiName: "matterAssignedToAttorney",
   one: {
     object: objLegalAidMatter,
     metadata: {
-      apiName: "supervisingAttorneys",
-      displayName: "supervisingAttorneys",
-      pluralDisplayName: "supervisingAttorneys",
+      apiName: "assignedAttorneys",
+      displayName: "assignedAttorneys",
+      pluralDisplayName: "assignedAttorneys",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSupervisingAttorney,
     metadata: {
-      apiName: "matter",
-      displayName: "matter",
-      pluralDisplayName: "matter",
+      apiName: "supervisedMatters",
+      displayName: "supervisedMatters",
+      pluralDisplayName: "supervisedMatters",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "matterId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkMatterGovernedByJurisdictionPolicy = defineLink({
-  apiName: "matterGovernedByJurisdictionPolicy",
+export const linkAttorneyLicensedInJurisdiction = defineLink({
+  apiName: "attorneyLicensedInJurisdiction",
   one: {
-    object: objLegalAidMatter,
+    object: objSupervisingAttorney,
     metadata: {
-      apiName: "jurisdictionPolicies",
-      displayName: "jurisdictionPolicies",
-      pluralDisplayName: "jurisdictionPolicies",
+      apiName: "licensedJurisdictions",
+      displayName: "licensedJurisdictions",
+      pluralDisplayName: "licensedJurisdictions",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objJurisdictionPolicy,
     metadata: {
-      apiName: "matter",
-      displayName: "matter",
-      pluralDisplayName: "matter",
+      apiName: "licensedAttorneys",
+      displayName: "licensedAttorneys",
+      pluralDisplayName: "licensedAttorneys",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "matterId",
-});
-
-export const linkIntakeRequestEvaluatedByGate = defineLink({
-  apiName: "intakeRequestEvaluatedByGate",
-  one: {
-    object: objIntakeRequest,
-    metadata: {
-      apiName: "evaluatingGates",
-      displayName: "evaluatingGates",
-      pluralDisplayName: "evaluatingGates",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objConstitutionalGate,
-    metadata: {
-      apiName: "intakeRequest",
-      displayName: "intakeRequest",
-      pluralDisplayName: "intakeRequest",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "requestId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkGuestComponentEnforcesGate = defineLink({
@@ -332,26 +374,95 @@ export const linkGuestComponentEnforcesGate = defineLink({
   toMany: {
     object: objConstitutionalGate,
     metadata: {
-      apiName: "guestComponent",
-      displayName: "guestComponent",
-      pluralDisplayName: "guestComponent",
+      apiName: "enforcingComponents",
+      displayName: "enforcingComponents",
+      pluralDisplayName: "enforcingComponents",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "componentId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkJurisdictionPolicyGovernsIntake = defineLink({
+  apiName: "jurisdictionPolicyGovernsIntake",
+  one: {
+    object: objJurisdictionPolicy,
+    metadata: {
+      apiName: "governedRequests",
+      displayName: "governedRequests",
+      pluralDisplayName: "governedRequests",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIntakeRequest,
+    metadata: {
+      apiName: "governingPolicy",
+      displayName: "governingPolicy",
+      pluralDisplayName: "governingPolicy",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "chigiriLegalAidGuestToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "chigiriLegalAidGuestGovernedRecords",
+      displayName: "chigiriLegalAidGuestGovernedRecords",
+      pluralDisplayName: "chigiriLegalAidGuestGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIntakeRequest,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "chigiriLegalAidGuestToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "chigiriLegalAidGuestDomainItems",
+      displayName: "chigiriLegalAidGuestDomainItems",
+      pluralDisplayName: "chigiriLegalAidGuestDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIntakeRequest,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionAssertLegalAidMatter = defineCreateObjectAction({
   objectType: objLegalAidMatter,
   apiName: "assert-legal-aid-matter",
   displayName: "Assert Legal Aid Matter",
-  description: "Assert a legalAidMatter quad into the kotoba EAVT graph via the KQE host ABI upon a valid intake.",
+  description: "Assert a legal aid matter quad into the kotoba EAVT graph after all constitutional gates (G14/G15/G16) have passed.",
   status: "active",
   parameterConfiguration: {
-    matterId: reqStr(),
+    entityId: reqStr(),
+    matterTitle: reqStr(),
     matterType: reqStr(),
-    jurisdictionCode: reqStr(),
-    intakeTimestamp: reqTs(),
+    assignedAttorneyId: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -364,32 +475,13 @@ export const actionEvaluateIntakeRequest = defineCreateObjectAction({
   objectType: objIntakeRequest,
   apiName: "evaluate-intake-request",
   displayName: "Evaluate Intake Request",
-  description: "Run the evaluate_intake function to check constitutional gates G14, G15, and G16 against the request.",
+  description: "Run the WASM guest component's evaluate_intake function against an intake request, enforcing constitutional gates.",
   status: "active",
   parameterConfiguration: {
-    requestId: reqStr(),
-    guestIdentity: reqStr(),
+    entityId: reqStr(),
+    requesterName: reqStr(),
     matterDescription: reqStr(),
-    requestedJurisdiction: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyAttorneyJurisdiction = defineCreateObjectAction({
-  objectType: objSupervisingAttorney,
-  apiName: "verify-attorney-jurisdiction",
-  displayName: "Verify Attorney Jurisdiction",
-  description: "Confirm that the supervising attorney's license jurisdiction matches the matter's jurisdiction and is enabled.",
-  status: "active",
-  parameterConfiguration: {
-    attorneyId: reqStr(),
-    licenseNumber: reqStr(),
-    licenseJurisdiction: reqStr(),
-    isVerified: reqBool(),
+    jurisdictionCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -402,13 +494,32 @@ export const actionUpdateJurisdictionPolicy = defineCreateObjectAction({
   objectType: objJurisdictionPolicy,
   apiName: "update-jurisdiction-policy",
   displayName: "Update Jurisdiction Policy",
-  description: "Change the policy status of a jurisdiction between enabled, verify-required, or disabled.",
+  description: "Update the enabled/verification-required status and capacity for a jurisdiction policy record.",
   status: "active",
   parameterConfiguration: {
-    policyId: reqStr(),
+    entityId: reqStr(),
     jurisdictionCode: reqStr(),
-    policyStatus: reqStr(),
-    requiresVerification: reqBool(),
+    isEnabled: reqBool(),
+    verificationRequired: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifyAttorneyJurisdiction = defineCreateObjectAction({
+  objectType: objSupervisingAttorney,
+  apiName: "verify-attorney-jurisdiction",
+  displayName: "Verify Attorney Jurisdiction",
+  description: "Verify that the attorney's license jurisdiction matches the matter jurisdiction and that the jurisdiction is enabled.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    attorneyName: reqStr(),
+    licenseNumber: reqStr(),
+    licenseJurisdiction: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -421,13 +532,32 @@ export const actionBuildWasmGuestComponent = defineCreateObjectAction({
   objectType: objWasmGuestComponent,
   apiName: "build-wasm-guest-component",
   displayName: "Build WASM Guest Component",
-  description: "Trigger a cargo-component build for the guest targeting wasm32-wasip2 with the kotoba-node world.",
+  description: "Trigger a cargo-component build for the WASM guest targeting wasm32-wasip2 and record the resulting binary metadata.",
   status: "active",
   parameterConfiguration: {
-    componentId: reqStr(),
+    entityId: reqStr(),
     componentName: reqStr(),
-    targetWorld: reqStr(),
-    buildTarget: reqStr(),
+    targetTriple: reqStr(),
+    buildProfile: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionEnforceConstitutionalGate = defineCreateObjectAction({
+  objectType: objConstitutionalGate,
+  apiName: "enforce-constitutional-gate",
+  displayName: "Enforce Constitutional Gate",
+  description: "Toggle enforcement status of a constitutional gate and record the last evaluation timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    gateCode: reqStr(),
+    gateDescription: reqStr(),
+    isEnforced: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -11,22 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace buildWasmGuestComponent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactSizeBytes: {
-      displayName: 'ArtifactSizeBytes';
+    binarySizeBytes: {
+      displayName: 'BinarySizeBytes';
       multiplicity: false;
       nullable: true;
       type: 'integer';
     };
-    buildTarget: {
-      displayName: 'BuildTarget';
+    buildProfile: {
+      displayName: 'BuildProfile';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    componentId: {
-      displayName: 'ComponentId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     componentName: {
@@ -41,11 +41,23 @@ export namespace buildWasmGuestComponent {
       nullable: false;
       type: 'timestamp';
     };
+    deployedAt: {
+      displayName: 'DeployedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,14 +71,26 @@ export namespace buildWasmGuestComponent {
       nullable: false;
       type: 'string';
     };
-    lastBuiltAt: {
-      displayName: 'LastBuiltAt';
+    isDeployed: {
+      displayName: 'IsDeployed';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
-    targetWorld: {
-      displayName: 'TargetWorld';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetTriple: {
+      displayName: 'TargetTriple';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +110,36 @@ export namespace buildWasmGuestComponent {
   };
 
   /**
-   * Trigger a cargo-component build for the guest targeting wasm32-wasip2 with the kotoba-node world.
+   * Trigger a cargo-component build for the WASM guest targeting wasm32-wasip2 and record the resulting binary metadata.
    */
   export interface Params {
-    readonly artifactSizeBytes?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly binarySizeBytes?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly buildTarget: ActionParam.PrimitiveType<'string'>;
+    readonly buildProfile: ActionParam.PrimitiveType<'string'>;
 
-    readonly componentId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly componentName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly deployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastBuiltAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isDeployed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly targetWorld: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetTriple: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace buildWasmGuestComponent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger a cargo-component build for the guest targeting wasm32-wasip2 with the kotoba-node world.
+     * Trigger a cargo-component build for the WASM guest targeting wasm32-wasip2 and record the resulting binary metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: buildWasmGuestComponent.Params,
@@ -132,29 +164,33 @@ export namespace buildWasmGuestComponent {
 }
 
 /**
- * Trigger a cargo-component build for the guest targeting wasm32-wasip2 with the kotoba-node world.
+ * Trigger a cargo-component build for the WASM guest targeting wasm32-wasip2 and record the resulting binary metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [artifactSizeBytes]
- * @param {ActionParam.PrimitiveType<"string">} buildTarget
- * @param {ActionParam.PrimitiveType<"string">} componentId
+ * @param {ActionParam.PrimitiveType<"integer">} [binarySizeBytes]
+ * @param {ActionParam.PrimitiveType<"string">} buildProfile
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} componentName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [deployedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastBuiltAt]
- * @param {ActionParam.PrimitiveType<"string">} targetWorld
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDeployed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetTriple
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface buildWasmGuestComponent extends ActionDefinition<buildWasmGuestComponent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'buildWasmGuestComponent';
-    description: 'Trigger a cargo-component build for the guest targeting wasm32-wasip2 with the kotoba-node world.';
+    description: 'Trigger a cargo-component build for the WASM guest targeting wasm32-wasip2 and record the resulting binary metadata.';
     displayName: 'Build WASM Guest Component';
     modifiedEntities: {
       WasmGuestComponent: {
