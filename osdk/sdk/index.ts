@@ -1,6 +1,7 @@
 export {
   assertLegalAidMatter,
   buildWasmGuestComponent,
+  enforceConstitutionalGate,
   evaluateIntakeRequest,
   updateJurisdictionPolicy,
   verifyAttorneyJurisdiction,
@@ -12,9 +13,11 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   ConstitutionalGate,
+  RepositoryAnchor,
   IntakeRequest,
   JurisdictionPolicy,
   LegalAidMatter,
+  SekaiShushuDomain,
   SupervisingAttorney,
   WasmGuestComponent,
 } from './ontology/objects.js';

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateJurisdictionPolicy {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace updateJurisdictionPolicy {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,6 +47,12 @@ export namespace updateJurisdictionPolicy {
       nullable: false;
       type: 'string';
     };
+    isEnabled: {
+      displayName: 'IsEnabled';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
     jurisdictionCode: {
       displayName: 'JurisdictionCode';
       multiplicity: false;
@@ -47,29 +65,29 @@ export namespace updateJurisdictionPolicy {
       nullable: true;
       type: 'timestamp';
     };
-    matterId: {
-      displayName: 'MatterId';
+    maxMatterCapacity: {
+      displayName: 'MaxMatterCapacity';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    policyId: {
-      displayName: 'PolicyId';
+    policyVersion: {
+      displayName: 'PolicyVersion';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    policyStatus: {
-      displayName: 'PolicyStatus';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
-    };
-    requiresVerification: {
-      displayName: 'RequiresVerification';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,41 +101,55 @@ export namespace updateJurisdictionPolicy {
       nullable: false;
       type: 'string';
     };
+    verificationRequired: {
+      displayName: 'VerificationRequired';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Change the policy status of a jurisdiction between enabled, verify-required, or disabled.
+   * Update the enabled/verification-required status and capacity for a jurisdiction policy record.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isEnabled: ActionParam.PrimitiveType<'boolean'>;
+
     readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
 
     readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly matterId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly maxMatterCapacity?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly policyId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly policyStatus: ActionParam.PrimitiveType<'string'>;
+    readonly policyVersion?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requiresVerification: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verificationRequired: ActionParam.PrimitiveType<'boolean'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Change the policy status of a jurisdiction between enabled, verify-required, or disabled.
+     * Update the enabled/verification-required status and capacity for a jurisdiction policy record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateJurisdictionPolicy.Params,
@@ -132,29 +164,33 @@ export namespace updateJurisdictionPolicy {
 }
 
 /**
- * Change the policy status of a jurisdiction between enabled, verify-required, or disabled.
+ * Update the enabled/verification-required status and capacity for a jurisdiction policy record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isEnabled
  * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"string">} [matterId]
- * @param {ActionParam.PrimitiveType<"string">} policyId
- * @param {ActionParam.PrimitiveType<"string">} policyStatus
- * @param {ActionParam.PrimitiveType<"boolean">} requiresVerification
+ * @param {ActionParam.PrimitiveType<"integer">} [maxMatterCapacity]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [policyVersion]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} verificationRequired
  */
 export interface updateJurisdictionPolicy extends ActionDefinition<updateJurisdictionPolicy.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateJurisdictionPolicy';
-    description: 'Change the policy status of a jurisdiction between enabled, verify-required, or disabled.';
+    description: 'Update the enabled/verification-required status and capacity for a jurisdiction policy record.';
     displayName: 'Update Jurisdiction Policy';
     modifiedEntities: {
       JurisdictionPolicy: {

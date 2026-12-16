@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateIntakeRequest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace evaluateIntakeRequest {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,17 +47,11 @@ export namespace evaluateIntakeRequest {
       nullable: false;
       type: 'string';
     };
-    guestIdentity: {
-      displayName: 'GuestIdentity';
+    jurisdictionCode: {
+      displayName: 'JurisdictionCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    hasCompensationOffer: {
-      displayName: 'HasCompensationOffer';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
     };
     matterDescription: {
       displayName: 'MatterDescription';
@@ -53,20 +59,20 @@ export namespace evaluateIntakeRequest {
       nullable: false;
       type: 'string';
     };
-    matterId: {
-      displayName: 'MatterId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    requestedJurisdiction: {
-      displayName: 'RequestedJurisdiction';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    requestId: {
-      displayName: 'RequestId';
+    requesterName: {
+      displayName: 'RequesterName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -89,43 +95,53 @@ export namespace evaluateIntakeRequest {
       nullable: false;
       type: 'string';
     };
+    zeroCompensation: {
+      displayName: 'ZeroCompensation';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Run the evaluate_intake function to check constitutional gates G14, G15, and G16 against the request.
+   * Run the WASM guest component's evaluate_intake function against an intake request, enforcing constitutional gates.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly guestIdentity: ActionParam.PrimitiveType<'string'>;
-
-    readonly hasCompensationOffer?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
 
     readonly matterDescription: ActionParam.PrimitiveType<'string'>;
 
-    readonly matterId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requestedJurisdiction: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requestId: ActionParam.PrimitiveType<'string'>;
+    readonly requesterName: ActionParam.PrimitiveType<'string'>;
 
     readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly zeroCompensation?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run the evaluate_intake function to check constitutional gates G14, G15, and G16 against the request.
+     * Run the WASM guest component's evaluate_intake function against an intake request, enforcing constitutional gates.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateIntakeRequest.Params,
@@ -140,30 +156,32 @@ export namespace evaluateIntakeRequest {
 }
 
 /**
- * Run the evaluate_intake function to check constitutional gates G14, G15, and G16 against the request.
+ * Run the WASM guest component's evaluate_intake function against an intake request, enforcing constitutional gates.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} guestIdentity
- * @param {ActionParam.PrimitiveType<"boolean">} [hasCompensationOffer]
+ * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
  * @param {ActionParam.PrimitiveType<"string">} matterDescription
- * @param {ActionParam.PrimitiveType<"string">} [matterId]
- * @param {ActionParam.PrimitiveType<"string">} requestedJurisdiction
- * @param {ActionParam.PrimitiveType<"string">} requestId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} requesterName
  * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} [zeroCompensation]
  */
 export interface evaluateIntakeRequest extends ActionDefinition<evaluateIntakeRequest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateIntakeRequest';
-    description: 'Run the evaluate_intake function to check constitutional gates G14, G15, and G16 against the request.';
+    description: "Run the WASM guest component's evaluate_intake function against an intake request, enforcing constitutional gates.";
     displayName: 'Evaluate Intake Request';
     modifiedEntities: {
       IntakeRequest: {
